@@ -1,0 +1,99 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="card">
+        <div class="card-header bg-primary">
+          <h3 class="text-center p-3">Online Loan Application</h3>
+        </div>
+        <div class="card-body">
+          <form #LoanForm="ngForm" (ngSubmit)="ononloansubmit()">
+            <div class="form-group">
+              <label for="Applicantname">Applicant Name*</label>
+              <input type="text" ngModel #Applicantname="ngModel" name="Applicantname" required class="form-control"
+                pattern="[A-Za-z ]+$" minlength="3" maxlength="40">
+              <strong class="text-danger" *ngIf="Applicantname.touched && Applicantname.hasError('required')">
+                Applicant Name Is Required Field.
+              </strong>
+              <strong class="text-danger" *ngIf="Applicantname.touched && Applicantname.hasError('pattern')">
+                Enter A Valid Applicant Name
+              </strong>
+              <strong class="text-danger" *ngIf="Applicantname.dirty && Applicantname.hasError('minlength')">
+                MinLength Of Applicant Name
+                {{Applicantname.errors?.['minlength'].requiredLength}} Actual Length Is
+                {{Applicantname.errors?.['minlength'].actualLength}}
+              </strong>
+            </div>
+            <div class="form-group">
+              <label for="email">Email*</label>
+              <input type="text" ngModel #email="ngModel" name="email" required
+                pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" class="form-control">
+              <strong class="text-danger" *ngIf="email.touched && email.hasError('required')">
+                Email ID Is Required Field.
+              </strong>
+              <strong class="text-danger" *ngIf="email.dirty && email.hasError('pattern')">
+                Enter A Valid Email ID
+              </strong>
+            </div>
+            <div class="form-group">
+              <label for="mobileno">Mobile No*</label>
+              <input type="text" class="form-control" ngModel #mobileno="ngModel" name="mobileno" required
+                pattern="^[0-9]{10}$">
+              <strong class="text-danger" *ngIf="mobileno.touched && mobileno.hasError('required')">
+                Mobile No Is Required Field.
+              </strong>
+              <strong class="text-danger" *ngIf="mobileno.dirty && mobileno.hasError('pattern')">
+                Enter A Valid Mobile No
+              </strong>
+            </div>
+
+            <div class="form-group">
+              <label for="panno"> PAN No*</label>
+              <input type="text" #panno="ngModel" ngModel name="panno" class="form-control" required
+                pattern="^[A-Z]{5}[0-9]{4}[A-Z]{1}$">
+              <strong class="text-danger" *ngIf="panno.touched && panno.hasError('required')">
+                PAN No Is Required Field.
+              </strong>
+              <strong class="text-danger" *ngIf="panno.dirty && panno.hasError('pattern')">
+                Enter A Valid PAN Number
+              </strong>
+            </div>
+            <div class="form-group">
+              <label for="adharno">Adhar No*</label>
+              <input type="text" ngModel #adharno="ngModel" name="adharno" required class="form-control" maxlength="12"
+                pattern="^[0-9]{12}$">
+              <strong class="text-danger" *ngIf="adharno.touched && adharno.hasError('required')">
+                Adhar Number Is Required Field.
+              </strong>
+              <strong class="text-danger" *ngIf="adharno.dirty && adharno.hasError('pattern')">
+                Enter A Valid Adhar Number
+              </strong>
+            </div>
+
+            <div class="form-group">
+              <label for="AnnualIncome">Annual Income*</label>
+              <input type="number" ngModel #AnnualIncome="ngModel" name="AnnualIncome" required class="form-control">
+              <strong class="text-danger" *ngIf="AnnualIncome.touched && AnnualIncome.hasError('required')">
+                Annual Income Is Required Field.
+              </strong>
+            </div>
+
+            <div class="form-group">
+              <label for="LoanAmount">Loan Amount*</label>
+              <input type="number" ngModel name="LoanAmount" #LoanAmount="ngModel" required class="form-control"
+                min="50000">
+              <strong class="text-danger" *ngIf="LoanAmount.touched && LoanAmount.hasError('required')">
+                Loan Amount Is Required Field
+              </strong>
+              <strong class="text-danger" *ngIf="LoanAmount.dirty && LoanAmount.hasError('min')">
+                Plz Enter Valid Loan Amount
+              </strong>
+            </div>
+            <button class="btn btn-block btn-primary" type="submit">
+              Apply Loan
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
